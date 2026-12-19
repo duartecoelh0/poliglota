@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poliglota: aprende línguas grátis, sem anúncios e sem limites</title>
+<meta name="description" content="Site 100% gratuito, sem anúncios, para aprender português, inglês, espanhol, francês, alemão, italiano, japonês, chinês e coreano com lições curtas.">
+<style>
+:root{--bg:#f3fafa;--card:#fff;--fg:#17313b;--mut:#6b8790;--line:#d3e4e6;--p:#0fa3a3;--pd:#0a7c7c;--y:#ffc233;--r:#ff6b5b;--rd:#d44a3b;--ok:#d9f7e4;--bad:#ffe0dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2027;--card:#173039;--fg:#e9f4f5;--mut:#8fb0b8;--line:#27434d;--ok:#12372b;--bad:#3b1d1d}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:600 17px/1.4 ui-rounded,"Nunito",system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:auto;padding:16px 20px}
+nav a{color:inherit;text-decoration:none;margin-left:18px}nav .logo{font-weight:900;font-size:20px;margin:0}
+section{max-width:980px;margin:auto;padding:36px 20px;scroll-margin-top:8px}
+.hero{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:48px}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.05;max-width:16ch}
+.hero p{margin:16px 0 24px;max-width:38ch;color:var(--mut)}.big{font-size:120px}
+h1{font-size:26px;font-weight:900}h2{font-size:22px;font-weight:900}.m{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.cd{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}.cd b{display:block;margin-bottom:6px}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}
+.sf{text-align:center;color:var(--mut);padding:32px 20px;font-size:14px}
+/* ---- app ---- */
+#app{position:relative;width:100%;max-width:440px;height:640px;max-height:88dvh;margin:16px auto 0;display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--line);border-radius:28px;overflow:hidden}
+.hd,.top{display:flex;align-items:center;gap:14px;padding:14px 18px;font-weight:800}
+.hd span{margin-left:auto}.hd span+span{margin-left:0}
+.chip{border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:14px;padding:8px 12px}
+main{flex:1;overflow:auto;padding:8px 18px;display:flex;flex-direction:column;gap:14px}
+main.c{align-items:center;justify-content:center;text-align:center}
+.mas{font-size:88px}
+.week{display:flex;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;margin-top:8px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mut)}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;color:#fff}.dot.on{background:var(--y)}
+#app footer{padding:14px 18px}
+#ft{padding:16px 18px 18px;border-radius:22px 22px 0 0}#ft.ok{background:var(--ok)}#ft.bad{background:var(--bad)}#ft p{margin:4px 0 12px}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:var(--p);color:#fff;font:inherit;font-weight:800;box-shadow:0 4px 0 var(--pd);text-align:center;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pd)}
+.btn:disabled{background:var(--line);color:var(--mut);box-shadow:0 4px 0 var(--line)}
+.btn.red{background:var(--r);box-shadow:0 4px 0 var(--rd)}
+.btn.sm{display:inline-block;width:auto;padding:8px 16px;box-shadow:0 3px 0 var(--pd)}
+.hero .btn{display:inline-block;width:auto;padding:15px 28px}
+.x{border:0;background:none;color:var(--mut);font-size:22px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);border-radius:9px;transition:width .3s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--card);color:inherit;font:inherit;border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.opt big{font-size:44px}.opt.row{flex-direction:row;justify-content:flex-start;padding:14px 16px}
+.opt.sel{border-color:var(--p);box-shadow:0 3px 0 var(--p);color:var(--pd)}
+.say{background:var(--card);color:inherit;font:inherit;border:2px solid var(--line);border-radius:16px;padding:12px 16px;align-self:flex-start;font-weight:800}
+.ans,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px 0;border-bottom:2px solid var(--line)}
+.bank{border:0;justify-content:center;margin-top:12px}
+.w{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 var(--line);padding:8px 12px}
+.w.ghost{background:var(--line);color:transparent;box-shadow:none}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-8px)}}
+.toast{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:var(--y);color:#17313b;padding:8px 16px;border-radius:14px;font-weight:800;animation:pop .25s}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">🦜 Poliglota</a><div><a href="#como">Vantagens</a><a href="#idiomas">Línguas</a><a class="btn sm" href="#aprender">Aprender</a></div></nav>
+<section class="hero"><div><h1>Aprende línguas sem limites. Grátis para sempre.</h1><p>Sem anúncios, sem vidas, sem planos pagos e sem interrupções. Treina sempre que quiseres, o tempo que quiseres.</p><a class="btn" href="#aprender">Começar a treinar</a></div><div class="big">🦜</div></section>
+<section id="como"><h2>O que os outros cobram, aqui é de borla</h2><div class="cards">
+<div class="cd"><b>🚫 Zero anúncios</b>Nada interrompe o teu treino.</div>
+<div class="cd"><b>♾️ Treino infinito</b>Os exercícios nunca acabam: treinas até quereres parar.</div>
+<div class="cd"><b>💚 Sem vidas</b>Errar faz parte. O exercício volta mais tarde, sem castigo.</div>
+<div class="cd"><b>🆓 Tudo grátis</b>Todas as línguas e exercícios, sem planos nem registo.</div></div></section>
+<section id="idiomas"><h2>9 línguas, qualquer combinação</h2><p class="m">Fala português ou inglês e aprende qualquer uma das outras.</p><div class="langs" id="langs"></div></section>
+<section id="aprender"><h2 style="text-align:center">Experimenta agora</h2><div id="app"></div></section>
+<div class="sf">Projeto independente, sem ligação a outras marcas. Código aberto no GitHub.</div>
+<script>
+// ---- CONTEÚDO: cada língua tem os mesmos conceitos (mesma ordem de E) e as mesmas frases ----
+const LG={pt:['🇵🇹','pt-PT'],en:['🇬🇧','en-GB'],es:['🇪🇸','es-ES'],fr:['🇫🇷','fr-FR'],de:['🇩🇪','de-DE'],it:['🇮🇹','it-IT'],ja:['🇯🇵','ja-JP'],zh:['🇨🇳','zh-CN'],ko:['🇰🇷','ko-KR']};
+const N={pt:{pt:'Português',en:'Inglês',es:'Espanhol',fr:'Francês',de:'Alemão',it:'Italiano',ja:'Japonês',zh:'Chinês',ko:'Coreano'},
+ en:{pt:'Portuguese',en:'English',es:'Spanish',fr:'French',de:'German',it:'Italian',ja:'Japanese',zh:'Chinese',ko:'Korean'}};
+const E=['🥛','☕','🧀','💧','🍞','🍎','🐶','🐱','🏠','🚗','📖','☀️','🌙','🐟','🌸','🌳','🥚','🍌','🌧️','🚲','📱'];
+const W={
+ pt:['leite','café','queijo','água','pão','maçã','cão','gato','casa','carro','livro','sol','lua','peixe','flor','árvore','ovo','banana','chuva','bicicleta','telefone'],
+ en:['milk','coffee','cheese','water','bread','apple','dog','cat','house','car','book','sun','moon','fish','flower','tree','egg','banana','rain','bicycle','phone'],
+ es:['leche','café','queso','agua','pan','manzana','perro','gato','casa','coche','libro','sol','luna','pez','flor','árbol','huevo','plátano','lluvia','bicicleta','teléfono'],
+ fr:['lait','café','fromage','eau','pain','pomme','chien','chat','maison','voiture','livre','soleil','lune','poisson','fleur','arbre','œuf','banane','pluie','vélo','téléphone'],
+ de:['Milch','Kaffee','Käse','Wasser','Brot','Apfel','Hund','Katze','Haus','Auto','Buch','Sonne','Mond','Fisch','Blume','Baum','Ei','Banane','Regen','Fahrrad','Telefon'],
+ it:['latte','caffè','formaggio','acqua','pane','mela','cane','gatto','casa','macchina','libro','sole','luna','pesce','fiore','albero','uovo','banana','pioggia','bicicletta','telefono'],
+ ja:['牛乳','コーヒー','チーズ','水','パン','りんご','犬','猫','家','車','本','太陽','月','魚','花','木','卵','バナナ','雨','自転車','電話'],
+ zh:['牛奶','咖啡','奶酪','水','面包','苹果','狗','猫','房子','汽车','书','太阳','月亮','鱼','花','树','鸡蛋','香蕉','雨','自行车','手机'],
+ ko:['우유','커피','치즈','물','빵','사과','개','고양이','집','자동차','책','태양','달','물고기','꽃','나무','달걀','바나나','비','자전거','전화기']};
+const SN=[
+ {pt:'Preciso de mais café',en:'I need more coffee',es:'Necesito más café',fr:"J'ai besoin de plus de café",de:'Ich brauche mehr Kaffee',it:'Ho bisogno di più caffè',ja:'コーヒーがもっと必要です',zh:'我需要更多咖啡',ko:'커피가 더 필요해요'},
+ {pt:'Eu quero água',en:'I want water',es:'Quiero agua',fr:"Je veux de l'eau",de:'Ich will Wasser',it:'Voglio acqua',ja:'水がほしいです',zh:'我想要水',ko:'물을 원해요'},
+ {pt:'Eu tenho um cão',en:'I have a dog',es:'Tengo un perro',fr:"J'ai un chien",de:'Ich habe einen Hund',it:'Ho un cane',ja:'私は犬を飼っています',zh:'我有一只狗',ko:'저는 개가 있어요'},
+ {pt:'O gato bebe leite',en:'The cat drinks milk',es:'El gato bebe leche',fr:'Le chat boit du lait',de:'Die Katze trinkt Milch',it:'Il gatto beve latte',ja:'猫は牛乳を飲みます',zh:'猫喝牛奶',ko:'고양이가 우유를 마셔요'},
+ {pt:'Eu leio um livro',en:'I read a book',es:'Leo un libro',fr:'Je lis un livre',de:'Ich lese ein Buch',it:'Leggo un libro',ja:'私は本を読みます',zh:'我读书',ko:'저는 책을 읽어요'},
+ {pt:'A casa é grande',en:'The house is big',es:'La casa es grande',fr:'La maison est grande',de:'Das Haus ist groß',it:'La casa è grande',ja:'家は大きいです',zh:'房子很大',ko:'집이 커요'}];
+// ---- Textos da interface (língua que a pessoa fala) ----
+const T={pt:{img:'Seleciona a imagem correta',ear:'Ouve e escolhe a imagem',how:w=>`Como se diz «${w}»?`,tr:'Traduz esta frase',go:'Treinar',chk:'Verificar',ok:'Correto! 🎉',no:'Resposta certa:',cont:'Continuar',h1:n=>`Vamos aprender ${n}`,sub:'Treino sem fim: sem anúncios, sem vidas e sem pagar.',round:'🎉 +10 XP! Continua assim',spk:'Eu falo',learn:'Quero aprender',pick:'Escolhe o teu curso',days:'DSTQQSS'.split('')},
+ en:{img:'Select the correct image',ear:'Listen and pick the image',how:w=>`How do you say “${w}”?`,tr:'Translate this sentence',go:'Practice',chk:'Check',ok:'Correct! 🎉',no:'Right answer:',cont:'Continue',h1:n=>`Let’s learn ${n}`,sub:'Endless practice: no ads, no hearts, no paywall.',round:'🎉 +10 XP! Keep going',spk:'I speak',learn:'I want to learn',pick:'Choose your course',days:'SMTWTFS'.split('')}};
+// ---- Estado guardado no browser ----
+const $=s=>document.querySelector(s),app=$('#app');
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const ds=d=>d.toLocaleDateString('sv');
+let S={b:navigator.language.startsWith('en')?'en':'pt',c:'es',xp:0,streak:0,last:'',days:[]},L;
+try{S={...S,...JSON.parse(localStorage.getItem('pg'))}}catch(e){}
+if(!LG[S.c]||S.c==S.b)S.c=S.b=='pt'?'en':'pt';
+const save=()=>{try{localStorage.setItem('pg',JSON.stringify(S))}catch(e){}};
+function streak(){const y=new Date();y.setDate(y.getDate()-1);return[ds(new Date()),ds(y)].includes(S.last)?S.streak:0}
+// ---- Ecrãs ----
+function home(){
+ const b=S.b,t=T[b],n=new Date(),s=new Date(n);s.setDate(n.getDate()-n.getDay());
+ const wk=t.days.map((l,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);const on=S.days.includes(ds(d));return`<div><small>${l}</small><i class="dot ${on?'on':''}">${on?'✓':''}</i></div>`}).join('');
+ app.innerHTML=`<div class=hd><button class=chip onclick=courses()>${LG[S.c][0]} ${N[b][S.c]} ▾</button><span>🔥 ${streak()}</span><span>⚡ ${S.xp}</span></div>
+ <main class=c><div class=mas>🦜</div><h1>${t.h1(N[b][S.c])}</h1><p class=m>${t.sub}</p><div class=week>${wk}</div></main>
+ <footer><button class=btn onclick=start()>${t.go}</button></footer>`}
+function courses(){
+ const t=T[S.b];
+ app.innerHTML=`<div class=top><button class=x onclick=home()>✕</button><h2>${t.pick}</h2></div><main><p class=m>${t.spk}</p>
+ <div class=grid>${['pt','en'].map(k=>`<button class="opt ${S.b==k?'sel':''}" onclick="setB('${k}')">${LG[k][0]} ${N[S.b][k]}</button>`).join('')}</div>
+ <p class=m>${t.learn}</p>${Object.keys(LG).filter(k=>k!=S.b).map(k=>`<button class="opt row ${S.c==k?'sel':''}" onclick="setC('${k}')">${LG[k][0]} ${N[S.b][k]}</button>`).join('')}</main>`}
+function setB(k){S.b=k;if(S.c==k)S.c=k=='pt'?'en':'pt';save();courses()}
+function setC(k){S.c=k;save();home()}
+function pick(k){if(S.b==k)S.b=k=='pt'?'en':'pt';S.c=k;save();home();$('#aprender').scrollIntoView({behavior:'smooth'})}
+// ---- Motor de treino infinito: sem vidas, sem fim, sem ecrãs a bloquear ----
+const ids=()=>E.map((_,i)=>i);
+// Cada lote tem 11 exercícios misturados; quando acaba, é gerado outro
+const gen=()=>{const i=shuf(ids());return shuf([...i.slice(0,4).map(k=>({t:'img',k})),...i.slice(4,7).map(k=>({t:'txt',k})),...i.slice(7,9).map(k=>({t:'ear',k})),...shuf(SN.map((_,k)=>k)).slice(0,2).map(k=>({t:'sen',k}))])};
+function start(){L={n:0,q:gen()};step()}
+function mk(e){
+ const c=S.c,b=S.b,t=T[b],o=()=>shuf([e.k,...shuf(ids().filter(x=>x!=e.k)).slice(0,3)]),pics=()=>o().map(k=>[`<big>${E[k]}</big>${W[b][k]}`,k]);
+ if(e.t=='img')return{h:t.img,say:W[c][e.k],o:pics(),a:e.k,r:W[c][e.k]};
+ if(e.t=='ear')return{h:t.ear,say:W[c][e.k],hide:1,o:pics(),a:e.k,r:W[c][e.k]};
+ if(e.t=='txt')return{h:t.how(W[b][e.k]),o:o().map(k=>[W[c][k],k]),a:e.k,r:W[c][e.k]};
+ const ans=SN[e.k][b],aw=ans.split(' '),other=SN[(e.k+1+Math.floor(Math.random()*(SN.length-1)))%SN.length][b].split(' ');
+ const pool=[...new Set([...W[b],...other])].filter(w=>!aw.includes(w));
+ return{h:t.tr,say:SN[e.k][c],bank:shuf([...aw,...shuf(pool).slice(0,3)]),a:ans,r:ans}}
+function step(){
+ if(!L.q.length)L.q=gen();
+ const e=L.e=L.q.shift(),q=L.cur=mk(e);L.sel=null;L.ans=[];L.done=false;
+ app.innerHTML=`<div class=top><button class=x onclick=home()>✕</button><div class=bar><i style="width:${L.n%10*10}%"></i></div><span>⚡ ${S.xp}</span></div>
+ <main><h2>${q.h}</h2><button class=say onclick=say()>🔊 ${q.hide?'':q.say}</button>
+ ${q.o?`<div class=grid>${q.o.map((o,i)=>`<button class=opt onclick=choose(${i})>${o[0]}</button>`).join('')}</div>`:`<div id=ans class=ans></div><div id=bank class=bank></div>`}</main>
+ <footer id=ft><button class=btn id=chk disabled onclick=check()>${T[S.b].chk}</button></footer>`;
+ if(q.bank)draw();if(q.hide)say()}
+function say(){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(L.cur.say);u.lang=LG[S.c][1];u.rate=.85;speechSynthesis.speak(u)}
+function choose(i){if(L.done)return;L.sel=L.cur.o[i][1];document.querySelectorAll('#app .opt').forEach((b,j)=>b.classList.toggle('sel',j==i));$('#chk').disabled=false}
+function draw(){
+ const b=L.cur.bank;
+ $('#ans').innerHTML=L.ans.map(i=>`<button class=w onclick=tw(${i})>${b[i]}</button>`).join('');
+ $('#bank').innerHTML=b.map((w,i)=>L.ans.includes(i)?`<span class="w ghost">${w}</span>`:`<button class=w onclick=tw(${i})>${w}</button>`).join('');
+ $('#chk').disabled=!L.ans.length}
+function tw(i){if(L.done)return;L.ans=L.ans.includes(i)?L.ans.filter(x=>x!=i):[...L.ans,i];draw()}
+function check(){
+ const q=L.cur,t=T[S.b],v=q.bank?L.ans.map(i=>q.bank[i]).join(' '):L.sel,ok=v==q.a;
+ L.done=true;
+ if(ok){L.n++;S.xp+=2;if(L.n==5)mark();if(L.n%10==0){S.xp+=10;toast(t.round)}save()}
+ else L.q.splice(Math.min(3,L.q.length),0,L.e); // erro sem castigo: o exercício volta daqui a 3
+ $('#ft').className=ok?'ok':'bad';
+ $('#ft').innerHTML=`<b>${ok?t.ok:t.no}</b><p>${ok?'':q.r}</p><button class="btn ${ok?'':'red'}" onclick=step()>${t.cont}</button>`}
+// A sequência 🔥 sobe ao fim de 5 respostas certas num dia. É só motivação, nunca bloqueia nada.
+function mark(){const d=ds(new Date());if(S.last!=d){S.streak=streak()+1;S.last=d}if(!S.days.includes(d))S.days=[...S.days,d].slice(-60)}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;app.append(d);setTimeout(()=>d.remove(),2200)}
+$('#langs').innerHTML=Object.keys(LG).map(k=>`<button class=opt onclick="pick('${k}')"><big>${LG[k][0]}</big>${N.pt[k]}</button>`).join('');
+home();
+</script>
+</body>
+</html>
